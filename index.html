@@ -186,6 +186,29 @@
       color: #e6c07b;
       text-shadow: 0 0 4px #e6c07b44, 0 0 8px #5eaaa822;
     }
+    .project-intro {
+      margin: 0 0 16px;
+      line-height: 1.65;
+    }
+    .project-meta {
+      font-size: 0.94em;
+      color: #456b70;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .project-section .links {
+      margin-left: 0;
+      line-height: 1.6;
+    }
+    .project-section.open .section-content {
+      max-height: 2000px;
+    }
+    .project-stack {
+      margin: 16px 0 0;
+      color: #456b70;
+      font-size: 0.92em;
+      line-height: 1.6;
+    }
     @media (max-width: 800px) {
       .card { max-width: 98vw; padding: 24px 4vw; }
     }
@@ -201,8 +224,9 @@
       sections.forEach((section) => {
         const title = section.querySelector('.section-title');
         const arrow = title.querySelector('.arrow');
-        section.classList.add('collapsed');
-        arrow.textContent = '\u25B6'; // ►
+        const initiallyOpen = section.classList.contains('open');
+        section.classList.toggle('collapsed', !initiallyOpen);
+        arrow.textContent = initiallyOpen ? '\u25BC' : '\u25B6'; // ▼ / ►
         title.addEventListener('click', function() {
           const isOpen = section.classList.contains('open');
           sections.forEach((s, i) => {
@@ -225,7 +249,7 @@
   <div class="card">
     <div class="portrait"><img src="Jules.png" alt="Portrait"></div>
     <div class="name">Julia Gallen</div>
-    <div class="role">Developer Relations</div>
+    <div class="role">Product &amp; Automation Management · Developer Relations</div>
     <div class="sidebar-links">
       <a href="https://x.com/Jules_Gallen" target="_blank" title="Twitter">
         <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;"><circle cx="18" cy="18" r="18" fill="#1DA1F2"/><text x="9" y="26" font-size="18" fill="#fff" font-family="Arial, sans-serif">X</text></svg>
@@ -237,7 +261,22 @@
       </a>
     </div>
     <div class="content">
-      <div class="section open">
+      <div class="section project-section open">
+        <div class="section-title"><span class="arrow">&#9660;</span><span class="icon">📊</span>Datafabrica — Product &amp; Automation</div>
+        <div class="section-content">
+          <p class="project-meta">ASCAR Cinema · Automation &amp; Product Manager · 2026–Present</p>
+          <p class="project-intro">I lead the development of Datafabrica, an internal operations platform for a film distributor releasing over 200 titles annually across 8+ markets. The platform brings previously fragmented cinema programming, marketing and reporting workflows into one product.</p>
+          <ul class="links">
+            <li><strong>Product management:</strong> Own product discovery, strategy, roadmap, UX and engineering delivery for the platform.</li>
+            <li><strong>Machine learning:</strong> Trained a box office forecasting model with weekly retraining, achieving 15% median first-week forecast error across 123 films.</li>
+            <li><strong>Business process automation:</strong> Mapped 70 processes, identified 29 candidates for full automation and 35 for LLM-assisted workflows, and implemented automations for cinema scheduling, spreadsheet reconciliation and cinema report monitoring to save staff time and reduce human error.</li>
+            <li><strong>Marketing technology:</strong> Integrated social media scraping, influencer monitoring, campaign workflows and analytics from Meta, Google Ads, TikTok and Yandex into one product.</li>
+            <li><strong>Digital distribution:</strong> Helped launch release-material delivery to over 100 cinema and industry recipients.</li>
+          </ul>
+          <p class="project-stack"><strong>Tools &amp; technologies:</strong> Python, PostgreSQL, machine learning, LLMs, n8n, web scraping, APIs</p>
+        </div>
+      </div>
+      <div class="section collapsed">
         <div class="section-title"><span class="arrow">&#9654;</span><span class="icon">🎥</span>Videos</div>
         <div class="section-content">
           <ul class="links">
